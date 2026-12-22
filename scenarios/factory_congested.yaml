@@ -1,0 +1,4 @@
+label: Congestion
+ap_background_mbps: 9
+interference_mbps: 1
+setup_ms: 12

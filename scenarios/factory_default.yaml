@@ -1,0 +1,43 @@
+label: Mixed tasks
+robots: 6
+floor:
+  width_m: 40
+  height_m: 30
+  aisles: 4
+  layout: spread
+  speed_mps: [0.95, 1.45]
+  aisle_width_m: 4.2
+  can_spacing_m: 4.2
+  first_can_m: [1.6, 4.7]
+  obstacles: 2
+  people: 1
+tasks:
+  detection_m: 1.35
+  review_ms: 950
+  pickup_ms: 650
+  video_probability: 0.55
+  video_mbps: [2.4, 3.6, 4.8]
+  image_kb: [48, 98]
+  evidence_on_alert: false
+  sensor_on_alert: false
+  nearby_m: 10
+# The fleet assigns the roles and the designated partners. Empty partners = deterministic example allocation.
+mission:
+  roles: [guide, guide, solo, nearby, guide, guide]
+  partners: []
+  fanout: 2
+  share: {can: true, person: true, obstacle: true}
+  windows: []
+  copy_manager: false
+  request_direct: true
+services:
+  position: {recipients: central_server, frequency_hz: 10, max_age_ms: 150, allowed_routes: [ap]}
+  sensor: {recipients: assigned, frequency_hz: 20, max_age_ms: 150, enabled: true, allowed_routes: [ap, direct]}
+  video: {recipients: assigned, enabled: true, allowed_routes: [ap, direct]}
+  image: {recipients: assigned, enabled: true, allowed_routes: [ap, direct]}
+  management: {recipients: central_server, allowed_routes: [ap]}
+permissions: {direct_enabled: true, learned_schedule: true}
+ap_background_mbps: 1.5
+interference_mbps: 0
+direct_limit_m: 16
+setup_ms: 2

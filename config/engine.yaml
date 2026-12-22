@@ -1,0 +1,53 @@
+version: 5
+architecture: centralized
+scenario: C
+tick_ms: 50
+steps: 120
+updates: 100
+rollouts: 2
+seed: 55001
+hidden: 32
+lr: 0.0007
+epochs: 3
+minibatch: 64
+clip: 0.2
+gamma: 0.97
+gae_lambda: 0.94
+entropy: 0.014
+channel_width_mhz: 20
+known_peers: true
+max_pose_age_ms: 180
+event_dispatch_us: 400
+warm_management: true
+# Priorities and deadlines below are simulator defaults, pending mapping by the team.
+deadlines_ms: {video: 50, image: 350, sensor: 50, position: 50, management: 50, person: 40, obstacle: 55, can: 90, claim: 90, complete: 90}
+fresh_ms: {position: 150, sensor: 150}
+priority:
+  levels:
+    P0: {weight: 4, tos: 192}
+    P1: {weight: 2, tos: 128}
+    P2: {weight: 1, tos: 0}
+  traffic: {management: P0, position: P1, person: P0, obstacle: P0, can: P2, claim: P1, complete: P1, sensor: P2, video: P1, image: P1}
+schedule:
+  budgets_mbps: [10, 16, 24]
+  image_shares: [0.25, 0.50, 0.75]
+  fixed_budget_index: 1
+  fixed_share_index: 1
+reward:
+  video: 1.5
+  image: 3.5
+  progress: 0.65
+  sensor: 0.4
+  position: 1.0
+  management: 10
+  alert: 3
+  task: 1.5
+  coordination: 3
+  ap_tx: 1.3
+  busy: 0.65
+  backlog: 0.4
+  association: 6
+test_seeds: [15961, 15962, 15963, 15964, 15965]
+policies: [ap, direct, edf, adaptive, ppo_route, ppo_schedule, ppo]
+train_scenarios: [factory_default, factory_busy, factory_congested, factory_cluster, factory_people]
+eval_scenarios: [factory_default, factory_solo, factory_guide, factory_nearby, factory_busy, factory_congested, factory_cluster, factory_people, factory_combined]

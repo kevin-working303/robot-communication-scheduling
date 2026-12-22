@@ -1,0 +1,5 @@
+# Optional overrides. Use {} to keep the scenario defaults.
+# To try a custom assignment, replace {} with a mapping such as
+# priority:
+#   traffic: {image: P1, video: P2}
+{}

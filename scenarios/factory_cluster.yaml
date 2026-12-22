@@ -1,0 +1,6 @@
+label: Group traffic
+floor:
+  layout: cluster
+  first_can_m: [1.5, 2.4]
+  can_spacing_m: 2.8
+mission: {roles: [group]}

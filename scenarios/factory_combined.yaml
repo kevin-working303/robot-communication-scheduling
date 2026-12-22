@@ -1,0 +1,14 @@
+label: Combined stress
+robots: 10
+floor:
+  can_spacing_m: 2.1
+  first_can_m: [1.5, 2.3]
+  people: 4
+  obstacles: 3
+tasks:
+  video_probability: 0.9
+  image_kb: [80, 136]
+ap_background_mbps: 7
+interference_mbps: 1
+setup_ms: 9
+mission: {roles: [guide, guide, group, group, solo]}

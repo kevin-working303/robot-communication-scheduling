@@ -1,0 +1,4 @@
+label: Local alerts
+mission:
+  roles: [nearby]
+  windows: [[10, 55], [80, 110]]

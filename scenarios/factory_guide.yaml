@@ -1,0 +1,4 @@
+label: Paired guidance
+mission:
+  roles: [guide]
+  partners: [[1], [0], [3], [2], [5], [4]]

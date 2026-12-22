@@ -1,0 +1,3 @@
+# Additional comparison. Only high-volume video and image jobs can request a direct link.
+services:
+  sensor: {allowed_routes: [ap]}

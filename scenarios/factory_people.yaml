@@ -1,0 +1,7 @@
+label: Pedestrians
+floor:
+  people: 5
+  obstacles: 3
+tasks:
+  video_probability: 0.7
+mission: {roles: [nearby, guide, guide], copy_manager: true}

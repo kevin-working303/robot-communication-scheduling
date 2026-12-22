@@ -1,0 +1,7 @@
+# Example overrides only. The priority map has not been confirmed.
+permissions: {learned_schedule: false}
+priority:
+  traffic: {video: P1, image: P2, can: P1}
+mission:
+  share: {obstacle: false}
+  copy_manager: true
